@@ -21,7 +21,7 @@
       <p class="sub">Reúne tus actividades, descubre tus estadísticas y convierte tus recorridos en una experiencia visual.</p>
       <label class="primary-btn" for="files">＋ Importar recorridos</label>
       <input id="files" type="file" accept=".gpx,application/gpx+xml" multiple hidden>
-      <p class="fine">Primera versión · Importación GPX · Tus archivos se procesan en este dispositivo.</p>
+      <p class="fine">Importación múltiple GPX · Tus archivos se procesan en este dispositivo.</p>
     </div>
     <div class="hero-art" aria-label="Ilustración abstracta de rutas GPS">
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -57,12 +57,40 @@
     <div id="activity-list" class="activity-list"></div>
   </section>
 
-  <section class="video-card">
-    <div><p class="eyebrow">PRÓXIMAMENTE</p><h2>Tu año. Tu mapa. Tu película.</h2><p>Estamos preparando las plantillas animadas, el mapa de calor y la exportación de videos para Reels, TikTok y YouTube.</p></div>
-    <div class="video-spec"><b>9:16</b><span>FORMATO REELS</span><b>16:9</b><span>FORMATO HORIZONTAL</span></div>
+  <section class="workspace video-workspace" id="video-studio">
+    <div class="section-heading">
+      <div><p class="eyebrow">RUNARCHIVE STUDIO</p><h2>Tu año. Tu mapa. Tu película.</h2></div>
+      <span class="counter">ANIMACIÓN ANUAL</span>
+    </div>
+    <div class="video-studio">
+      <div class="video-intro">
+        <div>
+          <p class="video-kicker">UNA HISTORIA EN DOS ACTOS</p>
+          <h3>12 meses.<br>Un solo mundo.</h3>
+          <p>Primero aparecen tus recorridos mes a mes. Después, todas tus rutas se reúnen en un globo terrestre animado.</p>
+        </div>
+        <div class="video-controls">
+          <label for="video-year">Año del resumen</label>
+          <select id="video-year" aria-label="Año del resumen"></select>
+          <label for="video-format">Formato del video</label>
+          <select id="video-format" aria-label="Formato del video">
+            <option value="portrait">Vertical 9:16 · Reels / TikTok</option>
+            <option value="landscape">Horizontal 16:9 · YouTube</option>
+          </select>
+          <button id="preview-video" class="secondary-btn" disabled>▶ Vista previa</button>
+          <button id="export-video" class="primary-btn export-btn" disabled>↓ Generar video</button>
+          <p id="video-status" class="video-status" aria-live="polite">Importa tus archivos GPX para habilitar el estudio.</p>
+        </div>
+      </div>
+      <div class="video-preview-wrap">
+        <canvas id="recap-canvas" width="540" height="960" aria-label="Vista previa de la animación anual RUNARCHIVE"></canvas>
+        <div class="preview-overlay" id="preview-overlay"><span>RUNARCHIVE STUDIO</span><b>Tu historia está por comenzar.</b><small>Importa tus recorridos GPX</small></div>
+      </div>
+      <div class="video-footnote">La exportación se procesa en tu navegador. El formato de video disponible depende del navegador; si MP4 no es compatible, se descargará WebM.</div>
+    </div>
   </section>
 </main>
-<footer><b>RUNARCHIVE</b><span>Versión inicial · Los archivos se procesan localmente en tu navegador.</span></footer>
+<footer><b>RUNARCHIVE</b><span>Los archivos GPS y la generación del video se procesan localmente en tu navegador.</span></footer>
 <script src="./src/app.js"></script>
 </body>
 </html>
