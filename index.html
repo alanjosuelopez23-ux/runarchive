@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17211e">
+<title>RUNARCHIVE — Your running history</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e77b35'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%2317211e'%3ERA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">RA</span><span><b>RUNARCHIVE</b><small>YOUR RUNNING HISTORY. YOUR STORY.</small></span></a>
+  <span class="local-pill"><i></i> Procesamiento local</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">TU HISTORIA DEPORTIVA, EN UN SOLO LUGAR</p>
+      <h1>Cada kilómetro<br>tiene una historia.</h1>
+      <p class="sub">Reúne tus actividades, descubre tus estadísticas y convierte tus recorridos en una experiencia visual.</p>
+      <label class="primary-btn" for="files">＋ Importar recorridos</label>
+      <input id="files" type="file" accept=".gpx,application/gpx+xml" multiple hidden>
+      <p class="fine">Primera versión · Importación GPX · Tus archivos se procesan en este dispositivo.</p>
+    </div>
+    <div class="hero-art" aria-label="Ilustración abstracta de rutas GPS">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <svg viewBox="0 0 500 360" role="img" aria-label="Recorridos GPS ilustrados">
+        <path d="M40 230 C90 60 160 300 230 140 S360 60 460 200" class="route route-a"/>
+        <path d="M65 90 C160 310 240 50 310 220 S410 280 450 90" class="route route-b"/>
+        <path d="M80 280 Q160 120 250 230 T430 150" class="route route-c"/>
+        <circle cx="40" cy="230" r="7"/><circle cx="460" cy="200" r="7"/>
+      </svg>
+      <span class="art-caption">GPS / ROUTE ARCHIVE</span>
+    </div>
+  </section>
+
+  <section class="stats-grid" aria-live="polite">
+    <article class="stat-card"><span>DISTANCIA TOTAL</span><strong id="distance">0.00 <small>km</small></strong></article>
+    <article class="stat-card"><span>ACTIVIDADES</span><strong id="activities">0</strong></article>
+    <article class="stat-card"><span>TIEMPO REGISTRADO</span><strong id="duration">0 <small>h</small></strong></article>
+    <article class="stat-card"><span>DESNIVEL POSITIVO</span><strong id="elevation">0 <small>m</small></strong></article>
+  </section>
+
+  <section class="workspace">
+    <div class="section-heading"><div><p class="eyebrow">VISUALIZACIÓN</p><h2>Mapa de recorridos</h2></div><span id="route-count" class="counter">0 rutas</span></div>
+    <div class="map-panel">
+      <div id="map-empty" class="empty-state"><span class="crosshair">⌖</span><b>Tus recorridos aparecerán aquí</b><p>Importa uno o varios archivos GPX para construir tu mapa.</p></div>
+      <svg id="route-map" viewBox="0 0 1000 520" role="img" aria-label="Mapa esquemático de rutas GPS" hidden></svg>
+      <div class="map-legend"><span><i class="legend-dot"></i> Rutas importadas</span><span>VISTA PREVIA GPS</span></div>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="section-heading"><div><p class="eyebrow">BIBLIOTECA</p><h2>Mis actividades</h2></div><button id="clear" class="text-btn" disabled>Limpiar lista</button></div>
+    <div id="notice" class="notice">Aún no has importado actividades. Puedes seleccionar varios GPX a la vez.</div>
+    <div id="activity-list" class="activity-list"></div>
+  </section>
+
+  <section class="video-card">
+    <div><p class="eyebrow">PRÓXIMAMENTE</p><h2>Tu año. Tu mapa. Tu película.</h2><p>Estamos preparando las plantillas animadas, el mapa de calor y la exportación de videos para Reels, TikTok y YouTube.</p></div>
+    <div class="video-spec"><b>9:16</b><span>FORMATO REELS</span><b>16:9</b><span>FORMATO HORIZONTAL</span></div>
+  </section>
+</main>
+<footer><b>RUNARCHIVE</b><span>Versión inicial · Los archivos se procesan localmente en tu navegador.</span></footer>
+<script src="./src/app.js"></script>
+</body>
+</html>
